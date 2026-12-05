@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- APPLICATION: WHAT the app does (chat, conversations, support examples).
+       It talks to AI only through IChatClient, so it does NOT know
+       whether the model runs on Foundry Local or Azure Foundry. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FoundryChat.Domain\FoundryChat.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IChatClient plus provider-neutral helpers: structured output (GetResponseAsync<T>)
+         and tools (AIFunctionFactory). No AI provider is referenced here. -->
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.11.1" />
+  </ItemGroup>
+
+</Project>

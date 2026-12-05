@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- INFRASTRUCTURE: HOW things are done.
+       Which AI provider (Foundry Local or Azure Foundry), and where data is kept.
+       It implements the interfaces defined in the Application layer. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Windows: Foundry Local needs a Windows target framework -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Platforms>ARM64;x64</Platforms>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableCoreMrtTooling>false</EnableCoreMrtTooling>
+  </PropertyGroup>
+
+  <!-- macOS / Linux -->
+  <PropertyGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FoundryChat.Application\FoundryChat.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Runs AI models on this machine, inside the app (free) -->
+    <PackageReference Include="Microsoft.AI.Foundry.Local" Version="2.5.0" />
+    <!-- Connects IChatClient to any OpenAI-style endpoint (Foundry Local and Azure Foundry) -->
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.1" />
+    <PackageReference Include="OpenAI" Version="2.15.0" />
+    <!-- Settings binding, hosted service (to stop Foundry Local cleanly), console logging during start-up -->
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.*" />
+  </ItemGroup>
+
+</Project>

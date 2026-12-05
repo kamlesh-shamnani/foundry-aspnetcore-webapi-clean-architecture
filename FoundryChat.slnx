@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FoundryChat.Domain/FoundryChat.Domain.csproj" />
+    <Project Path="src/FoundryChat.Application/FoundryChat.Application.csproj" />
+    <Project Path="src/FoundryChat.Infrastructure/FoundryChat.Infrastructure.csproj" />
+    <Project Path="src/FoundryChat.Api/FoundryChat.Api.csproj" />
+  </Folder>
+</Solution>
